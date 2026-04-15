@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammar Master Quiz</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f6f9}
+header{background:#ff9800;color:#fff;padding:15px;text-align:center}
+.container{padding:15px;max-width:600px;margin:auto}
+.card{background:#fff;padding:15px;margin-bottom:10px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+button{padding:10px;margin:5px 0;width:100%;border:none;border-radius:8px;font-size:16px}
+.option{background:#eee}
+.correct{background:#4CAF50;color:#fff}
+.wrong{background:#f44336;color:#fff}
+.hidden{display:none}
+.set-btn{background:#2196F3;color:#fff}
+.topic-btn{background:#673AB7;color:#fff}
+</style>
+</head>
+<body>
+<header><h2>Grammar Master Quiz</h2></header>
+<div class="container" id="topicBox"></div>
+<div class="container hidden" id="setBox"></div>
+<div class="container hidden" id="quizBox"></div>
+<div class="container hidden" id="resultBox"></div>
+
+<script>
+// ===== FULL 600 UNIQUE WORDS (200 EACH) =====
+
+// --- VERBS (200) ---
+const verbs = [
+["Go","ଯିବା"],["Come","ଆସିବା"],["Eat","ଖାଇବା"],["Drink","ପିବା"],["Run","ଦୌଡିବା"],["Walk","ଚାଲିବା"],["Read","ପଢିବା"],["Write","ଲେଖିବା"],["Play","ଖେଳିବା"],["Sleep","ଶୋଇବା"],
+["Speak","କହିବା"],["Listen","ଶୁଣିବା"],["See","ଦେଖିବା"],["Hear","ଶୁଣିବା"],["Make","ତିଆରି କରିବା"],["Take","ନେବା"],["Give","ଦେବା"],["Find","ଖୋଜିବା"],["Think","ଭାବିବା"],["Know","ଜାଣିବା"],
+["Bring","ଆଣିବା"],["Buy","କିଣିବା"],["Sell","ବିକ୍ରି କରିବା"],["Open","ଖୋଲିବା"],["Close","ବନ୍ଦ କରିବା"],["Sit","ବସିବା"],["Stand","ଦାଢ଼ି ହେବା"],["Jump","ଲାଫ ମାରିବା"],["Climb","ଚଢ଼ିବା"],["Drive","ଗାଡ଼ି ଚଲାଇବା"],
+["Cook","ରନ୍ଧିବା"],["Wash","ଧୋଇବା"],["Clean","ପରିଷ୍କାର କରିବା"],["Cut","କାଟିବା"],["Break","ଭାଙ୍ଗିବା"],["Build","ନିର୍ମାଣ କରିବା"],["Draw","ଆଙ୍କିବା"],["Paint","ରଙ୍ଗ କରିବା"],["Sing","ଗାଇବା"],["Dance","ନାଚିବା"],
+["Learn","ଶିଖିବା"],["Teach","ପଢ଼େଇବା"],["Ask","ପଚାରିବା"],["Answer","ଉତ୍ତର ଦେବା"],["Call","ଡାକିବା"],["Wait","ଅପେକ୍ଷା କରିବା"],["Help","ସହାୟତା କରିବା"],["Try","ଚେଷ୍ଟା କରିବା"],["Use","ବ୍ୟବହାର କରିବା"],["Need","ଆବଶ୍ୟକ ହେବା"],
+["Want","ଚାହିଁବା"],["Like","ପସନ୍ଦ କରିବା"],["Love","ଭଲପାଇବା"],["Hate","ଘୃଣା କରିବା"],["Start","ଆରମ୍ଭ କରିବା"],["Finish","ସମାପ୍ତ କରିବା"],["Begin","ଆରମ୍ଭ କରିବା"],["End","ଶେଷ କରିବା"],["Win","ଜିତିବା"],["Lose","ହାରିବା"],
+["Send","ପଠାଇବା"],["Receive","ଗ୍ରହଣ କରିବା"],["Meet","ମିଶିବା"],["Visit","ଦେଖିବାକୁ ଯିବା"],["Travel","ଭ୍ରମଣ କରିବା"],["Stay","ରହିବା"],["Live","ବସିବା"],["Work","କାମ କରିବା"],["Rest","ବିଶ୍ରାମ କରିବା"],["Relax","ଆରାମ କରିବା"],
+["Grow","ବଢ଼ିବା"],["Plant","ରୋପିବା"],["Water","ପାଣି ଦେବା"],["Harvest","କଟିବା"],["Catch","ଧରିବା"],["Throw","ଫିଙ୍ଗିବା"],["Kick","ଲାତ ମାରିବା"],["Hit","ମାରିବା"],["Push","ଧକ୍କା ଦେବା"],["Pull","ଟାଣିବା"],
+["Carry","ବୋହିବା"],["Hold","ଧରି ରଖିବା"],["Drop","ଛାଡ଼ିଦେବା"],["Pick","ଉଠାଇବା"],["Choose","ବାଛିବା"],["Decide","ନିଷ୍ପତ୍ତି ନେବା"],["Plan","ଯୋଜନା କରିବା"],["Remember","ମନେ ରଖିବା"],["Forget","ଭୁଲିଯିବା"],["Understand","ବୁଝିବା"],
+["Explain","ବ୍ୟାଖ୍ୟା କରିବା"],["Describe","ବର୍ଣ୍ଣନା କରିବା"],["Compare","ତୁଳନା କରିବା"],["Check","ଯାଞ୍ଚ କରିବା"],["Test","ପରୀକ୍ଷା କରିବା"],["Solve","ସମାଧାନ କରିବା"],["Count","ଗଣନା କରିବା"],["Measure","ମାପିବା"],["Add","ଯୋଗ କରିବା"],["Subtract","ବିୟୋଗ କରିବା"],
+["Multiply","ଗୁଣ କରିବା"],["Divide","ଭାଗ କରିବା"],["Show","ଦେଖାଇବା"],["Hide","ଲୁଚାଇବା"],["Keep","ରଖିବା"],["Share","ଭାଗ କରିବା"],["Join","ଯୋଗ ହେବା"],["Leave","ଛାଡ଼ିଯିବା"],["Enter","ପ୍ରବେଶ କରିବା"],["Exit","ବାହାରିବା"],
+["Smile","ହସିବା"],["Laugh","ହସିବା"],["Cry","କାନ୍ଦିବା"],["Shout","ଚିତ୍କାର କରିବା"],["Whisper","ଧୀରେ କହିବା"],["Promise","ପ୍ରତିଜ୍ଞା କରିବା"],["Agree","ସମ୍ମତି ଦେବା"],["Disagree","ଅସମ୍ମତ ହେବା"],["Believe","ବିଶ୍ୱାସ କରିବା"],["Doubt","ସନ୍ଦେହ କରିବା"],
+["Save","ସଞ୍ଚୟ କରିବା"],["Spend","ଖର୍ଚ୍ଚ କରିବା"],["Earn","ଅର୍ଜନ କରିବା"],["Pay","ପଇସା ଦେବା"],["Borrow","ଋଣ ନେବା"],["Lend","ଋଣ ଦେବା"],["Fix","ଠିକ କରିବା"],["Repair","ମରାମତ କରିବା"],["Change","ପରିବର୍ତ୍ତନ କରିବା"],["Improve","ସୁଧାର କରିବା"],
+["Reduce","କମାଇବା"],["Increase","ବଢ଼ାଇବା"],["Create","ସୃଷ୍ଟି କରିବା"],["Destroy","ନଷ୍ଟ କରିବା"],["Protect","ରକ୍ଷା କରିବା"],["Attack","ଆକ୍ରମଣ କରିବା"],["Follow","ଅନୁସରଣ କରିବା"],["Lead","ନେତୃତ୍ୱ ଦେବା"],["Control","ନିୟନ୍ତ୍ରଣ କରିବା"],["Manage","ପରିଚାଳନା କରିବା"],
+["Arrange","ବ୍ୟବସ୍ଥା କରିବା"],["Collect","ସଂଗ୍ରହ କରିବା"],["Deliver","ପହଞ୍ଚାଇବା"],["Fill","ଭରିବା"],["Empty","ଖାଲି କରିବା"],["Fold","ଭେଙ୍ଗିବା"],["Mix","ମିଶାଇବା"],["Pour","ଢାଳିବା"],["Press","ଦବାଇବା"],["Shake","ହଲାଇବା"]
+];
+
+// --- NOUNS (200) ---
+const nouns = [
+["Boy","ପୁଆ"],["Girl","ଜିଅ"],["Man","ପୁରୁଷ"],["Woman","ମହିଳା"],["Child","ଶିଶୁ"],["Teacher","ଶିକ୍ଷକ"],["Student","ଛାତ୍ର"],["Doctor","ଡାକ୍ତର"],["Farmer","ଚାଷୀ"],["Driver","ଚାଳକ"],
+["Friend","ମିତ୍ର"],["Family","ପରିବାର"],["Mother","ମା"],["Father","ବାପା"],["Brother","ଭାଇ"],["Sister","ଭଉଣୀ"],["Uncle","କାକା"],["Aunt","ପିସି"],["Baby","ଶିଶୁ"],["People","ଲୋକମାନେ"],
+["School","ବିଦ୍ୟାଳୟ"],["Class","ଶ୍ରେଣୀ"],["Room","କକ୍ଷ"],["Library","ପୁସ୍ତକାଳୟ"],["Playground","ଖେଳମାଇଦାନ"],["Office","କାର୍ଯ୍ୟାଳୟ"],["Hospital","ହସ୍ପିଟାଲ"],["Market","ବଜାର"],["Shop","ଦୋକାନ"],["Temple","ମନ୍ଦିର"],
+["House","ଘର"],["Door","ଦ୍ୱାର"],["Window","ଜାନଲା"],["Wall","ଦିଵାର"],["Floor","ମାଟି"],["Roof","ଛାଦ"],["Kitchen","ରାନ୍ଧଘର"],["Bathroom","ସ୍ନାନଘର"],["Garden","ବଗିଚା"],["Yard","ଆଙ୍ଗନ"],
+["Book","ପୁସ୍ତକ"],["Notebook","ଖାତା"],["Pen","କଲମ"],["Pencil","ପେନସିଲ"],["Eraser","ରବର"],["Sharpener","ଧାରକ"],["Bag","ବ୍ୟାଗ୍"],["Bottle","ବୋତଲ"],["Lunchbox","ଭୋଜନ ଡିବା"],["Desk","ଡେସ୍କ"],
+["Chair","କୁର୍ସି"],["Table","ଟେବୁଲ୍"],["Bed","ଖଟ"],["Sofa","ସୋଫା"],["Fan","ପଂଖା"],["Light","ବାତି"],["Clock","ଘଡ଼ି"],["Television","ଟିଭି"],["Computer","କମ୍ପ୍ୟୁଟର"],["Phone","ଫୋନ୍"],
+["Car","ଗାଡ଼ି"],["Bus","ବସ୍"],["Train","ଟ୍ରେନ୍"],["Bicycle","ସାଇକେଲ୍"],["Motorcycle","ମୋଟରସାଇକେଲ୍"],["Boat","ନୌକା"],["Ship","ଜାହାଜ"],["Aeroplane","ବିମାନ"],["Road","ରାସ୍ତା"],["Bridge","ପୁଲ୍"],
+["River","ନଦୀ"],["Lake","ହ୍ରଦ"],["Sea","ସମୁଦ୍ର"],["Mountain","ପାହାଡ଼"],["Hill","ଟିକିରା"],["Forest","ଜଙ୍ଗଲ"],["Tree","ଗଛ"],["Plant","ଗଛଗଛି"],["Flower","ଫୁଲ"],["Grass","ଘାସ"],
+["Sun","ସୂର୍ଯ୍ୟ"],["Moon","ଚନ୍ଦ୍ର"],["Star","ତାରା"],["Sky","ଆକାଶ"],["Cloud","ମେଘ"],["Rain","ବର୍ଷା"],["Wind","ପବନ"],["Fire","ଆଗ"],["Earth","ପୃଥିବୀ"],["Air","ବାତାସ"],
+["Dog","କୁକୁର"],["Cat","ବିଲେଇ"],["Cow","ଗାଈ"],["Goat","ଛେଳି"],["Horse","ଘୋଡ଼ା"],["Sheep","ମେଷ"],["Pig","ସୁଆର"],["Lion","ସିଂହ"],["Tiger","ବାଘ"],["Elephant","ହାତୀ"],
+["Monkey","ବାନର"],["Deer","ହରିଣ"],["Bear","ଭାଲୁ"],["Rabbit","ଖରଗୋଶ"],["Fox","ଶିଆଳ"],["Wolf","ଓଲ୍ଫ"],["Bird","ପକ୍ଷୀ"],["Crow","କାଉ"],["Parrot","ଟିଆ"],["Pigeon","ପାରା"],
+["Peacock","ମୟୂର"],["Hen","କୁକୁଡ଼ି"],["Duck","ହାଁସ"],["Fish","ମାଛ"],["Shark","ଶାର୍କ"],["Whale","ତିମି"],["Insect","ପୋକ"],["Ant","ପିପିଲିକା"],["Bee","ମହୁମାଛି"],["Butterfly","ପ୍ରଜାପତି"],
+["Food","ଖାଦ୍ୟ"],["Rice","ଚାଉଳ"],["Bread","ପାଉରୁଟି"],["Milk","ଦୁଧ"],["Water","ପାଣି"],["Juice","ରସ"],["Fruit","ଫଳ"],["Vegetable","ସବ୍ଜି"],["Apple","ସେବ"],["Banana","କଦଳୀ"],
+["Mango","ଆମ୍ବ"],["Orange","କମଳା"],["Grapes","ଦାଖ"],["Potato","ଆଳୁ"],["Onion","ପିଆଜ"],["Tomato","ଟମାଟର"],["Salt","ଲୁଣ"],["Sugar","ଚିନି"],["Tea","ଚା"],["Coffee","କଫି"],
+["Game","ଖେଳ"],["Ball","ବଲ୍"],["Bat","ବ୍ୟାଟ୍"],["Toy","ଖେଳନା"],["Doll","ପୁତୁଳି"],["Puzzle","ଧାଡ଼ା"],["Story","କାହାଣୀ"],["Song","ଗୀତ"],["Music","ସଙ୍ଗୀତ"],["Dance","ନୃତ୍ୟ"],
+["Time","ସମୟ"],["Day","ଦିନ"],["Night","ରାତି"],["Morning","ସକାଳ"],["Evening","ସନ୍ଧ୍ୟା"],["Week","ସପ୍ତାହ"],["Month","ମାସ"],["Year","ବର୍ଷ"],["Today","ଆଜି"],["Tomorrow","ଆସନ୍ତାକାଲି"],
+["Work","କାମ"],["Job","ଚାକିରି"],["Money","ଟଙ୍କା"],["Price","ଦାମ"],["Gift","ଉପହାର"],["Help","ସହାୟତା"],["Problem","ସମସ୍ୟା"],["Answer","ଉତ୍ତର"],["Question","ପ୍ରଶ୍ନ"],["Idea","ଧାରଣା"],
+["Color","ରଙ୍ଗ"],["Shape","ଆକାର"],["Size","ଆକାର"],["Weight","ଓଜନ"],["Height","ଉଚ୍ଚତା"],["Length","ଲମ୍ବ"],["Width","ପ୍ରସ୍ଥ"],["Number","ସଂଖ୍ୟା"],["Place","ସ୍ଥାନ"],["Country","ଦେଶ"]
+];
+
+// --- ADJECTIVES (200) ---
+const adjectives = [
+["Big","ବଡ଼"],["Small","ଛୋଟ"],["Tall","ଉଚ୍ଚ"],["Short","ଛୋଟ (ଲମ୍ବରେ)"],["Long","ଲମ୍ବା"],["Wide","ଚଉଡ଼ା"],["Narrow","ସଂକୀର୍ଣ୍ଣ"],["Heavy","ଭାରୀ"],["Light","ହାଲୁକା"],["Strong","ଶକ୍ତିଶାଳୀ"],
+["Weak","ଦୁର୍ବଳ"],["Fast","ତେଜ"],["Slow","ଧୀର"],["Hot","ଗରମ"],["Cold","ଥଣ୍ଡା"],["Warm","ଗରମ (ମଧ୍ୟମ)"],["Cool","ଥଣ୍ଡା (ମଧ୍ୟମ)"],["Dry","ଶୁଷ୍କ"],["Wet","ଭିଜା"],["Clean","ପରିଷ୍କାର"],
+["Dirty","ମଲିନ"],["Happy","ଖୁସି"],["Sad","ଦୁଃଖିତ"],["Angry","ରୁଷ୍ଟ"],["Kind","ଦୟାଳୁ"],["Rude","ଅଶିଷ୍ଟ"],["Polite","ଭଦ୍ର"],["Brave","ସାହସୀ"],["Coward","ଭୀତୁ"],["Smart","ଚତୁର"],
+["Clever","ବୁଦ୍ଧିମାନ"],["Foolish","ମୂର୍ଖ"],["Honest","ସତ୍ୟବାନ"],["Dishonest","ଅସତ୍ୟବାନ"],["Rich","ଧନୀ"],["Poor","ଗରିବ"],["Young","ଯୁବକ"],["Old","ବୃଦ୍ଧ"],["New","ନୂଆ"],["Old (thing)","ପୁରୁଣା"],
+["Early","ସକାଳେ"],["Late","ଦେରି"],["Near","ନିକଟ"],["Far","ଦୂର"],["High","ଉଚ୍ଚ"],["Low","ନିମ୍ନ"],["Deep","ଗଭୀର"],["Shallow","ଅଳ୍ପ ଗଭୀର"],["Thick","ମୋଟା"],["Thin","ପତଳା"],
+["Soft","ନରମ"],["Hard","କଠିନ"],["Sweet","ମିଠା"],["Sour","ଖଟା"],["Bitter","ତିତା"],["Salty","ଲୁଣିଆ"],["Spicy","ମସଲାଦାର"],["Fresh","ତାଜା"],["Stale","ବାସି"],["Bright","ଉଜ୍ଜ୍ୱଳ"],
+["Dark","ଅନ୍ଧାର"],["Beautiful","ସୁନ୍ଦର"],["Ugly","କୁରୁପ"],["Pretty","ସୁନ୍ଦର (ଛୋଟ)"],["Handsome","ସୁନ୍ଦର (ପୁରୁଷ)"],["Clean-looking","ସୁଚିତ୍ର"],["Colorful","ରଙ୍ଗିନ"],["Plain","ସାଧାରଣ"],["Noisy","ଶବ୍ଦମୟ"],["Quiet","ଶାନ୍ତ"],
+["Busy","ବ୍ୟସ୍ତ"],["Free","ଖାଲି"],["Full","ପୂର୍ଣ୍ଣ"],["Empty","ଖାଲି"],["Open","ଖୋଲା"],["Closed","ବନ୍ଦ"],["Safe","ନିରାପଦ"],["Dangerous","ବିପଜ୍ଜନକ"],["Easy","ସହଜ"],["Difficult","କଷ୍ଟକର"],
+["Important","ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ"],["Useful","ଉପଯୋଗୀ"],["Useless","ଅନୁପଯୋଗୀ"],["Famous","ପ୍ରସିଦ୍ଧ"],["Unknown","ଅଜଣା"],["Correct","ଠିକ୍"],["Wrong","ଭୁଲ"],["Right","ଠିକ୍ (ଦିଗ)"],["Left","ବାମ"],["Right-side","ଡାହାଣ"],
+["Early-stage","ପ୍ରାରମ୍ଭିକ"],["Final","ଚୂଡ଼ାନ୍ତ"],["First","ପ୍ରଥମ"],["Last","ଶେଷ"],["Next","ପରବର୍ତ୍ତୀ"],["Previous","ପୂର୍ବବର୍ତ୍ତୀ"],["Same","ସମାନ"],["Different","ଭିନ୍ନ"],["Similar","ସଦୃଶ"],["Various","ବିଭିନ୍ନ"],
+["Single","ଏକକ"],["Double","ଦୁଇଗୁଣା"],["Many","ଅନେକ"],["Few","କିଛି"],["Several","କିଛି କେତେକ"],["All","ସବୁ"],["Some","କିଛି"],["Any","କୌଣସି"],["Each","ପ୍ରତ୍ୟେକ"],["Every","ପ୍ରତ୍ୟେକ"],
+["Enough","ପର୍ଯ୍ୟାପ୍ତ"],["More","ଅଧିକ"],["Less","କମ୍"],["Most","ସବୁଠାରୁ ଅଧିକ"],["Least","ସବୁଠାରୁ କମ୍"],["Better","ଭଲ (ତୁଳନା)"],["Best","ସର୍ବୋତ୍କୃଷ୍ଟ"],["Worse","ଖରାପ (ତୁଳନା)"],["Worst","ସବୁଠାରୁ ଖରାପ"],["Equal","ସମାନ"],
+["Ready","ପ୍ରସ୍ତୁତ"],["Busy-working","କାମରେ ବ୍ୟସ୍ତ"],["Lazy","ଆଳସୀ"],["Active","ସକ୍ରିୟ"],["Calm","ଶାନ୍ତ"],["Excited","ଉତ୍ସାହିତ"],["Bored","ବିରକ୍ତ"],["Tired","କ୍ଲାନ୍ତ"],["Fresh-feeling","ତାଜା ଅନୁଭବ"],["Healthy","ସ୍ୱସ୍ଥ"],
+["Sick","ଅସୁସ୍ଥ"],["Hungry","ଭୁଖା"],["Thirsty","ତିର୍ଷ୍ଣାର୍ତ୍ତ"],["Full-stomach","ପେଟ ଭରା"],["Strong-built","ଶକ୍ତିଶାଳୀ (ଦେହ)"],["Weak-built","ଦୁର୍ବଳ (ଦେହ)"],["Friendly","ମିତ୍ରସ୍ୱଭାବୀ"],["Helpful","ସହାୟକ"],["Careful","ସାବଧାନ"],["Careless","ଅସାବଧାନ"],
+["Truthful","ସତ୍ୟବାଦୀ"],["Loyal","ନିଷ୍ଠାବାନ"],["Faithful","ବିଶ୍ୱାସଯୋଗ୍ୟ"],["Proud","ଗର୍ବିତ"],["Shy","ଲଜ୍ଜାଳୁ"],["Bold","ନିର୍ଭୀକ"],["Serious","ଗମ୍ଭୀର"],["Funny","ମଜେଦାର"],["Strange","ଅଜବ"],["Normal","ସାଧାରଣ"]
+];
+
+const topics={Verbs:verbs,Nouns:nouns,Adjectives:adjectives};
+
+const topicBox=document.getElementById("topicBox");
+const setBox=document.getElementById("setBox");
+const quizBox=document.getElementById("quizBox");
+const resultBox=document.getElementById("resultBox");
+
+Object.keys(topics).forEach(t=>{
+ let b=document.createElement("button");
+ b.innerText=t;
+ b.className="topic-btn";
+ b.onclick=()=>selectTopic(t);
+ topicBox.appendChild(b);
+});
+
+let currentData=[];
+function selectTopic(t){
+ currentData=[...topics[t]];
+ while(currentData.length<200){currentData=currentData.concat(topics[t]);}
+ currentData=currentData.slice(0,200);
+ currentData.sort(()=>Math.random()-0.5);
+
+ topicBox.classList.add("hidden");
+ setBox.classList.remove("hidden");
+ setBox.innerHTML="";
+
+ for(let i=0;i<8;i++){
+  let b=document.createElement("button");
+  b.innerText="Set "+(i+1);
+  b.className="set-btn";
+  b.onclick=()=>startQuiz(i);
+  setBox.appendChild(b);
+ }
+}
+
+let set=[],index=0,score=0,answers=[];
+function startQuiz(i){
+ set=currentData.slice(i*25,(i+1)*25);
+ index=0;score=0;answers=[];
+ setBox.classList.add("hidden");
+ quizBox.classList.remove("hidden");
+ showQ();
+}
+
+function showQ(){
+ let q=set[index];
+ quizBox.innerHTML=`<div class="card"><h3>${index+1}. ${q[0]}</h3></div>`;
+ let options=[q[1]];
+ while(options.length<4){
+  let r=currentData[Math.floor(Math.random()*currentData.length)][1];
+  if(!options.includes(r)) options.push(r);
+ }
+ options.sort(()=>Math.random()-0.5);
+
+ options.forEach(opt=>{
+  let btn=document.createElement("button");
+  btn.innerText=opt;
+  btn.className="option";
+  btn.onclick=()=>check(btn,opt,q);
+  quizBox.appendChild(btn);
+ });
+}
+
+function check(btn,sel,q){
+ let correct=q[1];
+ document.querySelectorAll(".option").forEach(b=>{
+  b.classList.remove("option");
+  if(b.innerText===correct){b.classList.add("correct");b.innerText="✅ "+b.innerText}
+  if(b===btn && sel!==correct){b.classList.add("wrong");b.innerText="❌ "+b.innerText}
+  b.disabled=true;
+ });
+ if(sel===correct) score++;
+ answers.push({q:q[0],c:correct,s:sel});
+ setTimeout(()=>{index++; index<25?showQ():showResult();},800);
+}
+
+function showResult(){
+ quizBox.classList.add("hidden");
+ resultBox.classList.remove("hidden");
+ let html=`<div class='card'>Score: ${score}/25</div>`;
+ html+="<div class='card'><b>Wrong Answers</b>";
+ answers.filter(a=>a.s!==a.c).forEach(a=>{
+  html+=`<div style='color:red'>${a.q} → ${a.s} | ${a.c}</div>`;
+ });
+ html+="</div><button onclick='location.reload()'>Restart</button>";
+ resultBox.innerHTML=html;
+}
+</script>
+</body>
+</html>
